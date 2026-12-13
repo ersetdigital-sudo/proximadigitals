@@ -216,7 +216,7 @@ function ui(name, size) {
 
 function logoMark(size) {
   const s = size || 36;
-  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect x="1.500" y="1.500" width="45" height="45" rx="13" fill="#fff" stroke="#14163D" stroke-width="3"/><path d="M13 34 24 13l11 21" fill="none" stroke="#E8414B" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 28h10" stroke="#14163D" stroke-width="5" stroke-linecap="round"/></svg>`;
+  return `<svg class="logo__mark" viewBox="0 0 48 48" width="${s}" height="${s}" aria-hidden="true" focusable="false"><rect x="1.500" y="1.500" width="45" height="45" rx="13" fill="#fff" stroke="#101637" stroke-width="3"/><path d="M13 34 24 13l11 21" fill="none" stroke="#EE2B46" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M19 28h10" stroke="#101637" stroke-width="5" stroke-linecap="round"/></svg>`;
 }
 
 function logoFull() {
@@ -644,14 +644,14 @@ function glyphTile(svc) {
 /* Hero: loket konter (kolom kanan), stiker melayang. Datar, garis tebal. */
 function heroCards() {
   const K = '#16141A', G = '#16141A', A = '#16141A', Y = '#F1EADF';
-  const tile = (x, y, fill, ink, small, name) => `<rect x="${x}" y="${y}" width="170" height="100" rx="20" fill="${fill}" stroke="${K}" stroke-width="5"/><text x="${x + 20}" y="${y + 40}" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="${ink}">${small}</text><text x="${x + 20}" y="${y + 74}" font-family="Unbounded,sans-serif" font-weight="800" font-size="25" fill="${ink}">${name}</text>`;
+  const tile = (x, y, fill, ink, small, name) => `<rect x="${x}" y="${y}" width="170" height="100" rx="20" fill="${fill}" stroke="${K}" stroke-width="5"/><text x="${x + 20}" y="${y + 40}" font-family="Be Vietnam Pro,sans-serif" font-weight="600" font-size="15" fill="${ink}">${small}</text><text x="${x + 20}" y="${y + 74}" font-family="Poppins,sans-serif" font-weight="800" font-size="25" fill="${ink}">${name}</text>`;
   const awn = Array.from({ length: 6 }, (_, i) => `<path d="M${64 + i * 72} 150a36 32 0 0 0 72 0Z" fill="${i % 2 ? Y : A}" stroke="${K}" stroke-width="5"/>`).join('');
   const sticker = (x, y, fill, d, glyph) => `<g transform="translate(${x} ${y})"><g class="kbob" style="animation-delay:${d}s"><circle r="40" fill="${fill}" stroke="${K}" stroke-width="5"/>${glyph}</g></g>`;
   return `<svg class="art k-art" viewBox="0 0 560 600" role="img" aria-label="Ilustrasi loket konter dengan papan pulsa, token PLN, e-wallet, dan diamond game">
     <ellipse cx="280" cy="570" rx="210" ry="14" fill="${K}" opacity=".12"/>
     <rect x="84" y="140" width="392" height="420" rx="30" fill="#fff" stroke="${K}" stroke-width="6"/>
     <path d="M64 150L108 50H452L496 150Z" fill="${G}" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
-    <text x="280" y="114" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="800" font-size="28" fill="${Y}">LOKET ALTIORA</text>
+    <text x="280" y="114" text-anchor="middle" font-family="Poppins,sans-serif" font-weight="800" font-size="28" fill="${Y}">LOKET ALTIORA</text>
     ${awn}${tile(102, 212, K, Y, 'Game', 'Diamond')}${tile(288, 212, G, '#fff', 'Listrik', 'Token PLN')}${tile(102, 330, Y, K, 'Saldo', 'E-Wallet')}${tile(288, 330, '#fff', K, 'Nomor HP', 'Pulsa')}
     <rect x="64" y="456" width="432" height="38" rx="14" fill="${K}"/><rect x="214" y="522" width="132" height="12" rx="6" fill="${A}"/>
     ${sticker(56, 300, A, 0, `<path d="M4 -22L-14 3H-2L-6 22L14 -5H2Z" fill="${K}"/>`)}
@@ -670,14 +670,19 @@ function PageHome(view) {
   const why = [['Ada biaya tambahan?', 'Nggak ada. Harga yang kamu lihat, itu yang kamu bayar.'], ['Harus bikin akun?', 'Nggak perlu. Cukup simpan nomor invoice buat cek pesanan.'], ['Salah pilih, gimana?', 'Selama belum dibayar, pesanan bisa kamu batalkan sendiri.'], ['Bayarnya kapan?', 'Ada waktu 24 jam. Lewat dari itu pesanan batal otomatis.']];
   const art = `<svg viewBox="0 0 520 420" ><g transform="rotate(35 260 200)"><path d="M260 40C320 90 330 200 305 290H215C190 200 200 90 260 40Z" style="fill:#fff;stroke:var(--k);stroke-width:7"/><circle cx="260" cy="150" r="30" style="fill:var(--p);stroke:var(--k);stroke-width:5"/><path d="M215 220L165 310L220 290ZM305 220L355 310L300 290Z" style="fill:var(--p);stroke:var(--k);stroke-width:6;stroke-linejoin:round"/><path d="M232 295L260 375L288 295Z" style="fill:var(--y);stroke:var(--k);stroke-width:6;stroke-linejoin:round"/></g><g transform="translate(110 90)"><circle cx="0" cy="0" r="34" style="fill:var(--k);stroke:var(--k);stroke-width:5"/><path d="M0 -20Q3 -3 20 0Q3 3 0 20Q-3 3 -20 0Q-3 -3 0 -20Z" style="fill:var(--y)"/></g><circle cx="420" cy="310" r="22" style="fill:var(--p);stroke:var(--k);stroke-width:5"/><circle cx="90" cy="300" r="12" style="fill:var(--k);stroke:var(--k);stroke-width:5"/></svg>`;
   view.innerHTML = `
-  <section class="ah" aria-labelledby="h1"><div class="wrap ah__in">
-    <div class="ah__txt">
-      <p class="ah__pill">Top up &amp; tagihan</p>
-      <h1 id="h1">Isi ulang <em>naik level.</em></h1>
-      <p class="ah__sub">Diamond game, pulsa, kuota, token PLN, sampai tagihan bulanan. Lihat harganya, scan QRIS, beres. Tanpa biaya admin.</p>
-      <div class="ah__cta"><a class="ah__btn" href="/topup">Top up game ${ui('arrow', 18)}</a><a class="ah__btn ah__btn--w" href="/isi-ulang">Pulsa &amp; tagihan</a></div>
+  <section class="rh" aria-labelledby="h1"><div class="wrap rh__in">
+    <div class="rh__txt">
+      <p class="rh__pill"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3c3.500-1 6-.8 7-.5.3 1 .5 3.500-.5 7-.9 3-3.500 5.700-6.500 7.700l-.5 4-3 2-.8-4.500-3.400-3.400L2 14.500l2-3 4-.5C10 8 11 5.700 14 3z" fill="#EE2B46"/><circle cx="15.500" cy="8.500" r="2.200" fill="#fff"/><path d="M5 16c-2 .5-2.800 3-3 6 3-.2 5.500-1 6-3z" fill="#FFB020"/></svg>Top Up &amp; Tagihan</p>
+      <h1 id="h1">Isi Ulang <span>Naik Level.</span></h1>
+      <p class="rh__sub">Diamond game, pulsa, kuota, token PLN, sampai tagihan bulanan. Lihat harganya, scan QRIS, beres. Tanpa biaya admin.</p>
     </div>
-    <div class="ah__art" aria-hidden="true">${art}</div>
+    <div class="rh__art"><img src="/hero/al-art.webp" alt="Roket Altiora dengan menu Top Up Game, Pulsa, Token PLN, dan Tagihan Bulanan" width="1100" height="1005"></div>
+    <div class="rh__cta"><a class="rh__btn" href="/topup"><span>Top Up Game<span class="rh__now"> Sekarang</span></span> ${ui('arrow', 20)}</a><a class="rh__btn rh__btn--ghost" href="/isi-ulang">${ui('receipt', 22)}Pulsa &amp; Tagihan</a></div>
+    <ul class="rh__feat">
+      <li>${ppobIcon('voucher', 24)}<span>Harga<br>Jelas</span></li>
+      <li>${ppobIcon('ewallet', 24)}<span>Bayar<br>QRIS</span></li>
+      <li>${ui('search', 24)}<span>Tanpa<br>Akun</span></li>
+    </ul>
   </div></section>
 
   <section class="wrap at" aria-labelledby="h-srv"><div class="al__h"><h2 id="h-srv">Mau isi apa?</h2><p>Tiap tiket satu layanan. Klik, langsung pesan.</p></div>
