@@ -652,14 +652,21 @@ function PageHome(view) {
   view.innerHTML = `
   <section class="sv-hero" aria-labelledby="h1"><div class="wrap sv-hero__in">
     <div class="sv-hero__txt">
-      <h1 id="h1">Kuota habis?<span>Isi sekarang.</span></h1>
-      <p>Pulsa, paket data, token PLN, tagihan bulanan, sampai diamond game. Harganya kelihatan dulu, baru scan QRIS. Tanpa biaya admin.</p>
+      <p class="sv-tag"><i></i>Pulsa, tagihan &amp; top up game</p>
+      <h1 id="h1">Kuota habis? <span>Isi sekarang.</span></h1>
+      <p class="sv-lead">Pilih layanan, isi nomor, scan QRIS. Harganya kelihatan dulu sebelum bayar, tanpa biaya admin.</p>
       <div class="sv-cta"><a class="sv-btn" href="/isi-ulang">Pulsa &amp; Tagihan ${ui('arrow', 18)}</a><a class="sv-btn sv-btn--line" href="/topup">Top Up Game</a></div>
     </div>
-    <div class="sv-sim"><div class="sv-sim__card">
-      <div class="sv-sim__top"><svg viewBox="0 0 64 50" aria-hidden="true"><rect x="2" y="2" width="60" height="46" rx="10"/><path d="M2 18h18v14H2M62 18H44v14h18M20 2v46M44 2v46M20 25h24"/></svg><p><b>Solviora</b><small>Mau isi yang mana?</small></p></div>
-      <ul>${sim.map(s => `<li><a href="${Catalog.href(s)}">${ppobIcon(s.icon, 30)}<b>${esc(s.short || s.name)}</b><small>mulai ${rp(minPrice(s))}</small></a></li>`).join('')}</ul>
-    </div></div>
+    <div class="sv-stage">
+      <div class="sv-phone">
+        <div class="sv-phone__top"><b>Solviora</b><small>Mau isi yang mana?</small></div>
+        <ul>${sim.map(s => `<li><a href="${Catalog.href(s)}"><span>${ppobIcon(s.icon, 26)}</span><b>${esc(s.short || s.name)}</b><small>mulai ${rp(minPrice(s))}</small>${ui('chevR', 18)}</a></li>`).join('')}</ul>
+        <a class="sv-phone__go" href="/isi-ulang">Lihat semua layanan</a>
+      </div>
+      <a class="sv-float sv-float--a" href="/topup/mlbb"><img src="/games/mlbb.jpg" alt="" width="128" height="128"><span><b>Mobile Legends</b><small>mulai ${rp(minPrice(g('mlbb')))}</small></span></a>
+      <div class="sv-float sv-float--b" aria-hidden="true">${ui('check', 20)}<span><b>Bayar QRIS</b><small>Tanpa biaya admin</small></span></div>
+      <a class="sv-float sv-float--c" href="/topup/ff"><img src="/games/ff.jpg" alt="" width="128" height="128"><span><b>Free Fire</b><small>mulai ${rp(minPrice(g('ff')))}</small></span></a>
+    </div>
   </div></section>
 
   <section class="wrap sv-srv" aria-labelledby="h-srv"><h2 id="h-srv" class="sr">Semua layanan</h2>
