@@ -20,8 +20,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="id" className={jakarta.variable}>
       <body>
+        <link rel="preload" as="image" href="/hero/px-phone.webp" />
         {children}
-        <Script src="/proximadigitals.js?v=2" strategy="afterInteractive" />
+        <Script src="/proximadigitals.js?v=3" strategy="afterInteractive" />
       </body>
     </html>
   );

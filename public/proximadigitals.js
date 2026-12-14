@@ -1152,7 +1152,8 @@ function PageNotFound(view) {
   async function boot() {
     const topEl = $('#top'), ft = $('#site-footer'), skip = $('#skip'), view = $('#view');
     if (!topEl || !ft || !view) { setTimeout(boot, 30); return; }
-    await loadStore();
+    // halaman tampil dulu; harga dari database menyusul supaya pengunjung tidak menunggu layar kosong
+    const data = loadStore();
     topEl.innerHTML = top();
     ft.innerHTML = footer();
     Palette.init();
@@ -1162,6 +1163,15 @@ function PageNotFound(view) {
     document.addEventListener('keydown', e => { if (e.key === 'Escape') shut(); });
     if (skip) skip.addEventListener('click', e => { e.preventDefault(); view.focus(); view.scrollIntoView(); });
     Router.start();
+    data.then(() => {
+      ft.innerHTML = footer();
+      // jangan timpa halaman kalau pengunjung sudah mengisi atau memilih sesuatu
+      const touched = $$('#view input, #view select').some(el => el.type === 'radio' ? el.checked !== el.defaultChecked : el.tagName === 'SELECT' ? el.selectedIndex > 0 : el.value);
+      if (touched) return;
+      const y = window.scrollY;
+      Router.go();
+      window.scrollTo({ top: y, behavior: 'instant' });
+    });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
 })();
