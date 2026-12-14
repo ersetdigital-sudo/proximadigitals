@@ -12,7 +12,7 @@ const kanit = Kanit({
 
 const work = Work_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-body",
   display: "swap",
 });
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={`${kanit.variable} ${work.variable}`}>
       <body>
         {children}
-        <Script src="/valorisdigitals.js?v=1" strategy="afterInteractive" />
+        <Script src="/valorisdigitals.js?v=2" strategy="afterInteractive" />
       </body>
     </html>
   );

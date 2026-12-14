@@ -649,24 +649,32 @@ function PageHome(view) {
   const games8 = ['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox', 'codm', 'magicchess'].map(g).filter(Boolean);
   const quick = ['pulsa', 'data', 'pln', 'ewallet'].map(svc);
   const rest = PPOB.filter(x => !quick.includes(x));
-  const stack = [['Diamond game', 'Mobile Legends', minPrice(g('mlbb')), '/topup/mlbb'], ['Token listrik', 'Token PLN', minPrice(svc('pln')), '/isi-ulang/pln'], ['Nomor HP', 'Pulsa', minPrice(svc('pulsa')), '/isi-ulang/pulsa']];
   const steps = [['Pilih layanan', 'Pulsa, data, token, tagihan, atau game.'], ['Isi nomor atau ID', 'Cek sekali lagi biar nggak salah kirim.'], ['Scan QRIS', 'Tekan Saya Sudah Bayar, simpan nomor invoicenya.'], ['Tunggu diproses', 'Admin cek pembayaranmu, lalu pesananmu diproses.']];
   view.innerHTML = `
   <section class="vd-hero" aria-labelledby="h1"><div class="wrap vd-hero__in">
     <div class="vd-hero__txt">
-      <h1 id="h1">Tinggal tulis nomornya, <span>sisanya gampang.</span></h1>
-      <p>Pulsa, kuota, token PLN, dan saldo e-wallet. Harganya kelihatan dulu, bayar pakai QRIS, tanpa biaya admin.</p>
+      <p class="vd-tag">${ppobIcon('pln', 22)}Pulsa, Tagihan, Game &amp; Lainnya</p>
+      <h1 id="h1">Transaksi Digital Lebih Cepat, <span><em>Aman &amp; Nyaman.</em></span></h1>
+      <p class="vd-lead">Satu tempat untuk semua kebutuhan digitalmu. Harga kelihatan dulu, bayar mudah lewat QRIS.</p>
+      <div class="vd-cta"><a class="vd-btn" href="/isi-ulang">Mulai Transaksi Sekarang ${ui('arrow', 19)}</a><button type="button" class="vd-btn vd-btn--line" id="vd-all">Lihat Semua Layanan</button></div>
     </div>
-    <form class="vd-form" id="vd-go" novalidate>
-      <fieldset><legend>Mau isi apa?</legend>
-        <div class="vd-pick">${quick.map((s, i) => `<label><input type="radio" name="svc" value="${s.id}"${i ? '' : ' checked'}><span>${ppobIcon(s.icon, 26)}${esc(s.short || s.name)}</span></label>`).join('')}</div></fieldset>
-      <label class="vd-num" for="vd-num">Nomor tujuan / ID pelanggan</label>
+    <div class="vd-art"><img src="/hero/vd-art.webp" alt="Layanan lengkap: Pulsa, Paket Data, Token PLN, E-Wallet, Top Up Game, dan lainnya" width="1410" height="1103" fetchpriority="high"></div>
+    <ul class="vd-feat">
+      <li><span>${ui('tag', 22)}</span><div><b>Harga Jelas</b><small>Terlihat di awal</small></div></li>
+      <li><span>${ppobIcon('ewallet', 26)}</span><div><b>Bayar QRIS</b><small>Semua e-wallet</small></div></li>
+      <li><span>${ui('receipt', 22)}</span><div><b>Tanpa Akun</b><small>Langsung pesan</small></div></li>
+    </ul>
+  </div>
+  <div class="wrap"><form class="vd-form" id="vd-go" novalidate>
+    <a class="vd-deal" href="/isi-ulang">
+      <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 3h54a3 3 0 0 1 3 3v10a8 8 0 0 0 0 16v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V32a8 8 0 0 0 0-16V6a3 3 0 0 1 3-3z" fill="currentColor"/><g fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M40 13 24 35"/><circle cx="24" cy="17" r="4"/><circle cx="40" cy="31" r="4"/></g></svg>
+      <b>Tanpa Biaya Admin</b><i>${ui('arrow', 18)}</i></a>
+    <fieldset><legend>Mau isi apa?</legend>
+      <div class="vd-pick">${quick.map((s, i) => `<label><input type="radio" name="svc" value="${s.id}"${i ? '' : ' checked'}><span>${ppobIcon(s.icon, 26)}${esc(s.short || s.name)}</span></label>`).join('')}</div></fieldset>
+    <div class="vd-go"><label class="vd-num" for="vd-num">Nomor tujuan / ID pelanggan</label>
       <input id="vd-num" type="text" inputmode="numeric" autocomplete="off" placeholder="Contoh: 0812 3456 7890">
-      <button type="submit" class="vd-btn">Lanjut pilih nominal ${ui('arrow', 18)}</button>
-      <p class="vd-form__alt">Mau top up diamond? <a href="/topup">Pilih game di sini</a></p>
-    </form>
-    <ul class="vd-stack" aria-label="Contoh harga mulai">${stack.map(v => `<li><a href="${v[3]}"><span><small>${v[0]}</small><b>${v[1]}</b></span><em><small>mulai</small>${rp(v[2])}</em></a></li>`).join('')}</ul>
-  </div></section>
+      <button type="submit" class="vd-btn">Lanjut Pilih Nominal ${ui('arrow', 18)}</button></div>
+  </form></div></section>
 
   <section class="wrap vd-more" aria-labelledby="h-more"><h2 id="h-more">Tagihan &amp; lainnya</h2>
     <ul>${rest.map(s => `<li><a href="${Catalog.href(s)}">${ppobIcon(s.icon, 24)}<span>${esc(s.short || s.name)}</span></a></li>`).join('')}</ul></section>
@@ -689,6 +697,7 @@ function PageHome(view) {
     const s = svc($('input[name=svc]:checked', view).value), f = s.fields.find(x => x.type !== 'select'), v = clean('#vd-num');
     Router.navigate(Catalog.href(s).replace(/^#/, '') + (v && f ? '?f_' + f.key + '=' + encodeURIComponent(v) : ''));
   });
+  $('#vd-all', view).addEventListener('click', () => $('.vd-more', view).scrollIntoView({ behavior: REDUCED() ? 'auto' : 'smooth', block: 'center' }));
   $('#vd-cek', view).addEventListener('submit', e => {
     e.preventDefault();
     const q = clean('#vd-q').toUpperCase();
