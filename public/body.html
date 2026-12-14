@@ -1509,7 +1509,12 @@ h1,h2,h3{letter-spacing:-.02em}
   .px-cek .px-btn{flex:0 0 auto}
 }
 .logo .logo__word b,.logo .logo__word span{font-size:1em!important;text-transform:none!important;letter-spacing:-.02em!important;line-height:1.02;font-weight:700!important}
-@media (min-width:1000px){.logo .logo__word{flex-direction:row;gap:.28em;font-size:23px;white-space:nowrap}}
+
+.logo .logo__word{display:block!important;white-space:nowrap;font-size:19px;line-height:1.2}
+.logo .logo__word b,.logo .logo__word span{display:inline!important;position:static!important;margin:0!important;padding:0!important;vertical-align:baseline!important}
+.logo .logo__word span{margin-left:.26em!important}
+@media (min-width:1000px){.logo .logo__word{font-size:23px}}
+@media (max-width:374px){.logo .logo__word{font-size:15px}.logo__mark{width:30px;height:30px}}
 @media (min-width:1000px){
   .px-hero{padding-bottom:30px}
   .px-hero__in{grid-template-columns:minmax(0,1.14fr) minmax(0,1fr);align-items:center;gap:0}
