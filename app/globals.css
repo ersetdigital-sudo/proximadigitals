@@ -1,7 +1,7 @@
-@import "../styles/solviorateknologi.css";
+@import "../styles/valorisdigitals.css";
 
 :root {
-  --font: var(--font-jakarta), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: var(--font-jakarta), var(--font-jakarta), system-ui, sans-serif;
+  --font: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: var(--font-head), var(--font-body), system-ui, sans-serif;
 }
 

@@ -1,27 +1,34 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Plus_Jakarta_Sans } from "next/font/google";
+import { Kanit, Work_Sans } from "next/font/google";
 import "./globals.css";
 
-const jakarta = Plus_Jakarta_Sans({
+const kanit = Kanit({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-jakarta",
+  weight: ["500", "600", "700"],
+  variable: "--font-head",
+  display: "swap",
+});
+
+const work = Work_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-body",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Solviora Teknologi",
+  title: "Valoris Digitals",
   description:
     "Isi ulang, tagihan, dan voucher game dengan total yang tampil sebelum bayar via QRIS.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={jakarta.variable}>
+    <html lang="id" className={`${kanit.variable} ${work.variable}`}>
       <body>
         {children}
-        <Script src="/solviorateknologi.js?v=4" strategy="afterInteractive" />
+        <Script src="/valorisdigitals.js?v=1" strategy="afterInteractive" />
       </body>
     </html>
   );
