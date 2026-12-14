@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Karla, Fredoka } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const fredoka = Fredoka({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
-  variable: "--font-fredoka",
-  display: "swap",
-});
-
-const karla = Karla({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-karla",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-jakarta",
   display: "swap",
 });
 
@@ -25,10 +18,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${fredoka.variable} ${karla.variable}`}>
+    <html lang="id" className={jakarta.variable}>
       <body>
         {children}
-        <Script src="/solviorateknologi.js?v=3" strategy="afterInteractive" />
+        <Script src="/solviorateknologi.js?v=4" strategy="afterInteractive" />
       </body>
     </html>
   );

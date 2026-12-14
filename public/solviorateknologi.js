@@ -652,22 +652,24 @@ function PageHome(view) {
   view.innerHTML = `
   <section class="sv-hero" aria-labelledby="h1"><div class="wrap sv-hero__in">
     <div class="sv-hero__txt">
-      <p class="sv-tag"><i></i>Pulsa, tagihan &amp; top up game</p>
-      <h1 id="h1">Kuota habis? <span>Isi sekarang.</span></h1>
-      <p class="sv-lead">Pilih layanan, isi nomor, scan QRIS. Harganya kelihatan dulu sebelum bayar, tanpa biaya admin.</p>
-      <div class="sv-cta"><a class="sv-btn" href="/isi-ulang">Pulsa &amp; Tagihan ${ui('arrow', 18)}</a><a class="sv-btn sv-btn--line" href="/topup">Top Up Game</a></div>
+      <p class="sv-tag">${ppobIcon('pln', 22)}Solusi Isi Ulang &amp; Pembayaran Digital</p>
+      <h1 id="h1">Semua Kebutuhan Digitalmu, <span>Satu <em>Tempat</em> Saja.</span></h1>
+      <p class="sv-lead">Isi pulsa, paket data, token PLN, e-wallet, hingga top up game favorit. Harga kelihatan dulu, bayar pakai QRIS.</p>
+      <div class="sv-cta"><a class="sv-btn" href="/isi-ulang">Mulai Transaksi Sekarang ${ui('arrow', 19)}</a><button type="button" class="sv-btn sv-btn--line" id="sv-allbtn">Lihat Semua Layanan</button></div>
     </div>
-    <div class="sv-stage">
-      <div class="sv-phone">
-        <div class="sv-phone__top"><b>Solviora</b><small>Mau isi yang mana?</small></div>
-        <ul>${sim.map(s => `<li><a href="${Catalog.href(s)}"><span>${ppobIcon(s.icon, 26)}</span><b>${esc(s.short || s.name)}</b><small>mulai ${rp(minPrice(s))}</small>${ui('chevR', 18)}</a></li>`).join('')}</ul>
-        <a class="sv-phone__go" href="/isi-ulang">Lihat semua layanan</a>
-      </div>
-      <a class="sv-float sv-float--a" href="/topup/mlbb"><img src="/games/mlbb.jpg" alt="" width="128" height="128"><span><b>Mobile Legends</b><small>mulai ${rp(minPrice(g('mlbb')))}</small></span></a>
-      <div class="sv-float sv-float--b" aria-hidden="true">${ui('check', 20)}<span><b>Bayar QRIS</b><small>Tanpa biaya admin</small></span></div>
-      <a class="sv-float sv-float--c" href="/topup/ff"><img src="/games/ff.jpg" alt="" width="128" height="128"><span><b>Free Fire</b><small>mulai ${rp(minPrice(g('ff')))}</small></span></a>
-    </div>
-  </div></section>
+    <div class="sv-art"><img src="/hero/sv-phone.webp" alt="Aplikasi Solviora di HP dengan menu Pulsa, Paket Data, Token PLN, E-Wallet, dan Top Up Game" width="1355" height="1126" fetchpriority="high"></div>
+    <ul class="sv-feat">
+      <li><span>${ui('check', 24)}</span><div><b>Harga Jelas</b><small>Tanpa biaya admin</small></div></li>
+      <li><span>${ppobIcon('ewallet', 26)}</span><div><b>Bayar QRIS</b><small>E-wallet &amp; m-banking</small></div></li>
+      <li><span>${ui('receipt', 24)}</span><div><b>Tanpa Akun</b><small>Cukup nomor invoice</small></div></li>
+    </ul>
+  </div>
+  <div class="wrap"><a class="sv-promo" href="/isi-ulang">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18v4H3zM5 13v8h14v-8M12 9v12M12 9C9 9 7 8 7 6s3-2.500 5 3c2-5.500 5-5 5-3s-2 3-5 3z"/></svg>
+    <span class="sv-promo__txt"><b>Transaksi Makin Hemat!</b><small>Semua layanan tanpa biaya admin tambahan.</small></span>
+    <img src="/hero/sv-promo.webp" alt="" width="300" height="204">
+    <span class="sv-promo__go"><span>Cek Harga Sekarang</span>${ui('arrow', 19)}</span>
+  </a></div></section>
 
   <section class="wrap sv-srv" aria-labelledby="h-srv"><h2 id="h-srv" class="sr">Semua layanan</h2>
     <ul id="sv-all">${[...sim, ...PPOB.filter(x => !sim.includes(x))].map((s, i) => `<li${i > 3 ? ' class="sv-x"' : ''}><a href="${Catalog.href(s)}"><span>${ppobIcon(s.icon, 30)}</span><b>${esc(s.short || s.name)}</b></a></li>`).join('')}
@@ -689,6 +691,10 @@ function PageHome(view) {
     const btn = e.currentTarget, open = $('#sv-all', view).classList.toggle('is-all');
     btn.setAttribute('aria-expanded', open);
     $('b', btn).textContent = open ? 'Tutup' : 'Lainnya';
+  });
+  $('#sv-allbtn', view).addEventListener('click', () => {
+    if (!$('#sv-all', view).classList.contains('is-all')) $('#sv-more', view).click();
+    $('.sv-srv', view).scrollIntoView({ behavior: REDUCED() ? 'auto' : 'smooth', block: 'center' });
   });
   $('#sv-cek', view).addEventListener('submit', e => {
     e.preventDefault();
