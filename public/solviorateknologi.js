@@ -670,7 +670,8 @@ function PageHome(view) {
   </div></section>
 
   <section class="wrap sv-srv" aria-labelledby="h-srv"><h2 id="h-srv" class="sr">Semua layanan</h2>
-    <ul>${PPOB.map(s => `<li><a href="${Catalog.href(s)}"><span>${ppobIcon(s.icon, 30)}</span><b>${esc(s.short || s.name)}</b></a></li>`).join('')}</ul>
+    <ul id="sv-all">${[...sim, ...PPOB.filter(x => !sim.includes(x))].map((s, i) => `<li${i > 3 ? ' class="sv-x"' : ''}><a href="${Catalog.href(s)}"><span>${ppobIcon(s.icon, 30)}</span><b>${esc(s.short || s.name)}</b></a></li>`).join('')}
+      <li><button type="button" id="sv-more" aria-expanded="false" aria-controls="sv-all"><span>${ui('grid', 24)}</span><b>Lainnya</b></button></li></ul>
   </section>
 
   <section class="wrap sv-sec" aria-labelledby="h-game"><header class="sv-h"><h2 id="h-game">Stok diamond menipis?</h2><a href="/topup">Semua game ${ui('arrow', 16)}</a></header>
@@ -684,6 +685,11 @@ function PageHome(view) {
 
   <section class="wrap sv-sec sv-faq" aria-labelledby="h-faq"><header class="sv-h"><h2 id="h-faq">Yang sering ditanyain</h2><a href="/bantuan">Halaman Bantuan ${ui('arrow', 16)}</a></header>
     <div class="faq">${FAQ.slice(0, 6).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('')}</div></section>`;
+  $('#sv-more', view).addEventListener('click', e => {
+    const btn = e.currentTarget, open = $('#sv-all', view).classList.toggle('is-all');
+    btn.setAttribute('aria-expanded', open);
+    $('b', btn).textContent = open ? 'Tutup' : 'Lainnya';
+  });
   $('#sv-cek', view).addEventListener('submit', e => {
     e.preventDefault();
     const q = $('#sv-q', view).value.trim().toUpperCase().replace(/\s+/g, '');

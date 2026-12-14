@@ -1458,10 +1458,12 @@ h1,h2,h3{letter-spacing:-.01em}
 @media (max-width:519px){.sv-float--b{display:none}.sv-stage{margin-block:20px}.sv-float--a{top:-40px;left:-6px}.sv-float--c{left:auto;right:-6px;bottom:-40px}}
 
 .sv-srv{margin-top:-62px;position:relative;z-index:2}
-.sv-srv ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 8px;background:#fff;border-radius:32px;padding:24px 14px;box-shadow:0 14px 34px rgba(10,42,32,.1)}
-.sv-srv a{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
-.sv-srv a span{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:var(--sf);color:var(--g);transition:background .15s,color .15s,transform .15s}
-.sv-srv a:hover span{background:var(--g);color:#fff;transform:translateY(-3px)}
+.sv-srv ul{max-width:760px;margin-inline:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 4px;background:#fff;border-radius:32px;padding:22px 10px;box-shadow:0 14px 34px rgba(10,42,32,.1)}
+.sv-srv a,.sv-srv button{width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.sv-srv ul:not(.is-all) .sv-x{display:none}
+.sv-srv ul>li:last-child span{background:var(--d);color:#fff}
+.sv-srv li span{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:var(--sf);color:var(--g);transition:background .15s,color .15s,transform .15s}
+.sv-srv a:hover span,.sv-srv button:hover span{background:var(--g);color:#fff;transform:translateY(-3px)}
 .sv-srv b{font-size:13.5px;line-height:1.3}
 
 .sv-sec{margin-top:72px}
@@ -1494,7 +1496,6 @@ h1,h2,h3{letter-spacing:-.01em}
 .sv-bars span{align-self:start;min-height:54px}
 @media (min-width:700px){
   .sv-games{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .sv-srv ul{grid-template-columns:repeat(5,minmax(0,1fr))}
   .sv-bars{grid-template-columns:repeat(4,minmax(0,1fr));align-items:end}
   .sv-bars li{display:block}
   .sv-bars span{width:76px;height:calc(var(--i) * 34px + 24px);margin-bottom:16px}
@@ -1503,7 +1504,6 @@ h1,h2,h3{letter-spacing:-.01em}
 @media (min-width:1000px){
   .sv-hero{padding:38px 0 112px}
   .sv-hero__in{grid-template-columns:1.1fr .9fr}
-  .sv-srv ul{grid-template-columns:repeat(9,minmax(0,1fr))}
   .sv-cek{grid-template-columns:1fr 1.3fr}
   .sv-faq .faq{display:grid;grid-template-columns:1fr 1fr;column-gap:40px;align-items:start}
 }

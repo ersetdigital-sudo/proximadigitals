@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={`${fredoka.variable} ${karla.variable}`}>
       <body>
         {children}
-        <Script src="/solviorateknologi.js?v=2" strategy="afterInteractive" />
+        <Script src="/solviorateknologi.js?v=3" strategy="afterInteractive" />
       </body>
     </html>
   );
