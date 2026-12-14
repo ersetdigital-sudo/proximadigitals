@@ -1,19 +1,12 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Gabarito, Instrument_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const gabarito = Gabarito({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-head",
-  display: "swap",
-});
-
-const instrument = Instrument_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
   display: "swap",
 });
 
@@ -25,10 +18,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="id" className={`${gabarito.variable} ${instrument.variable}`}>
+    <html lang="id" className={jakarta.variable}>
       <body>
         {children}
-        <Script src="/proximadigitals.js?v=1" strategy="afterInteractive" />
+        <Script src="/proximadigitals.js?v=2" strategy="afterInteractive" />
       </body>
     </html>
   );

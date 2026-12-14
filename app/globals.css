@@ -1,7 +1,7 @@
 @import "../styles/proximadigitals.css";
 
 :root {
-  --font: var(--font-body), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --display: var(--font-head), var(--font-body), system-ui, sans-serif;
+  --font: var(--font-head), system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display: var(--font-head), var(--font-head), system-ui, sans-serif;
 }
 
