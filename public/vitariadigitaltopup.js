@@ -647,23 +647,37 @@ function PageHome(view) {
   const svc = id => PPOB.find(x => x.id === id);
   const g = id => GAMES.find(x => x.id === id);
   const games8 = ['mlbb', 'ff', 'pubg', 'genshin', 'hok', 'roblox', 'codm', 'magicchess'].map(g).filter(Boolean);
-  const quick = ['pulsa', 'data', 'pln', 'ewallet'].map(svc);
-  const rest = PPOB.filter(x => !quick.includes(x));
+  const rest = PPOB.filter(x => !['pulsa', 'data', 'pln', 'ewallet'].includes(x.id));
   const steps = [['Pilih layanan', 'Pulsa, data, token, tagihan, atau game.'], ['Isi nomor atau ID', 'Cek sekali lagi biar nggak salah kirim.'], ['Scan QRIS', 'Tekan Saya Sudah Bayar, simpan nomor invoicenya.'], ['Tunggu diproses', 'Admin cek pembayaranmu, lalu pesananmu diproses.']];
   view.innerHTML = `
   <section class="vt-hero" aria-labelledby="h1"><div class="wrap vt-hero__in">
     <div class="vt-hero__txt">
-      <h1 id="h1">Cek dulu, <span>baru bayar.</span></h1>
-      <p>Pulsa, kuota, token PLN, sampai diamond game. Coba pilih di struk, totalnya langsung kelihatan sebelum kamu scan QRIS.</p>
-      <div class="vt-cta"><a class="vt-btn" href="/isi-ulang">Pulsa &amp; Tagihan ${ui('arrow', 18)}</a><a class="vt-btn vt-btn--line" href="/topup">Top Up Game</a></div>
+      <p class="vt-tag">${ppobIcon('pln', 22)}Top Up <i></i> Tagihan <i></i> Game <i></i> Lainnya</p>
+      <h1 id="h1">Satu Tempat <br class="vt-br">Untuk Semua <span>Kebutuhan <em>Digital</em></span></h1>
+      <p class="vt-lead">Top up, bayar tagihan, dan beli kebutuhan digital favoritmu di Vitaria. Harganya kelihatan dulu, bayar pakai QRIS.</p>
+      <ul class="vt-chips"><li>${ui('tag', 20)}Harga Jelas</li><li>${ppobIcon('ewallet', 22)}Bayar QRIS</li><li>${ui('receipt', 20)}Tanpa Akun</li></ul>
     </div>
-    <form class="vt-struk" id="vt-struk" novalidate><div class="vt-struk__paper">
-      <p class="vt-struk__head"><b>VITARIA</b><span>Struk coba-coba</span></p>
-      <fieldset><legend>Layanan</legend><div class="vt-tabs">${quick.map((s, i) => `<label><input type="radio" name="svc" value="${s.id}"${i ? '' : ' checked'}><span>${ppobIcon(s.icon, 22)}${esc(s.short || s.name)}</span></label>`).join('')}</div></fieldset>
-      <fieldset><legend>Nominal</legend><div class="vt-noms" id="vt-noms"></div></fieldset>
-      <dl class="vt-sum" aria-live="polite"><div><dt>Item</dt><dd id="vt-item"></dd></div><div><dt>Biaya admin</dt><dd>${rp(0)}</dd></div><div class="vt-sum__tot"><dt>Total</dt><dd id="vt-tot"></dd></div></dl>
-      <button type="submit" class="vt-btn">Pesan yang ini ${ui('arrow', 18)}</button>
-    </div></form>
+    <div class="vt-art"><img src="/hero/vt-toko.webp" alt="Toko Vitaria Digital Topup, buka tiap hari 08.00 sampai 22.00 WIB, dengan ikon game, internet, listrik, pulsa, dan e-wallet" width="1498" height="1050" fetchpriority="high"></div>
+  </div>
+  <div class="wrap vt-dock">
+    <div class="vt-promo">
+      <svg viewBox="0 0 64 48" aria-hidden="true"><path d="M5 3h54a3 3 0 0 1 3 3v10a8 8 0 0 0 0 16v10a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3V32a8 8 0 0 0 0-16V6a3 3 0 0 1 3-3z" fill="currentColor"/><g fill="none" stroke="#C9145F" stroke-width="4" stroke-linecap="round"><path d="M40 13 24 35"/><circle cx="24" cy="17" r="4"/><circle cx="40" cy="31" r="4"/></g></svg>
+      <div><h2>Tanpa Biaya Admin</h2><p>Harga yang kamu lihat, itu yang kamu bayar.</p></div>
+      <a href="/isi-ulang">Cek Harga ${ui('arrow', 18)}</a>
+    </div>
+    <div class="vt-quick">
+      <div class="vt-quick__h"><span>${ppobIcon('pln', 28)}</span><h2>Pesan di Sini</h2><p>Pilih layanan, masukkan nomor, lanjut pilih nominal.</p></div>
+      <form id="vt-go" novalidate>
+        <div class="vt-f"><label for="vt-svc">Layanan</label><div class="vt-in"><span id="vt-ico">${ppobIcon('pulsa', 24)}</span><select id="vt-svc">${PPOB.map(s => `<option value="${s.id}">${esc(s.short || s.name)}</option>`).join('')}</select>${ui('chevD', 18)}</div></div>
+        <div class="vt-f"><label for="vt-num">Nomor Tujuan</label><div class="vt-in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg><input id="vt-num" type="text" inputmode="numeric" autocomplete="off" placeholder="0812 3456 7890"></div></div>
+        <button type="submit" class="vt-btn">Beli Sekarang ${ui('arrow', 18)}</button>
+      </form>
+      <ul class="vt-short">
+        ${['data', 'pln', 'ewallet'].map(svc).map(s => `<li><a href="${Catalog.href(s)}">${ppobIcon(s.icon, 26)}<span>${s.id === 'ewallet' ? 'E-Wallet' : esc(s.short || s.name)}</span></a></li>`).join('')}
+        <li><a href="/topup">${ui('game', 26)}<span>Top Up Game</span></a></li>
+        <li><a href="/isi-ulang">${ui('grid', 26)}<span>Lainnya</span></a></li>
+      </ul>
+    </div>
   </div></section>
 
   <section class="wrap vt-sec" aria-labelledby="h-srv"><header class="vt-h"><h2 id="h-srv">Tagihan &amp; lainnya</h2><a href="/isi-ulang">Semua layanan ${ui('arrow', 16)}</a></header>
@@ -681,23 +695,13 @@ function PageHome(view) {
   <section class="wrap vt-sec vt-faq" aria-labelledby="h-faq"><header class="vt-faq__h"><h2 id="h-faq">Yang sering ditanyain</h2><p>Jawaban lain ada di <a href="/bantuan">halaman Bantuan</a>.</p></header>
     <div class="faq">${FAQ.slice(0, 6).map(f => `<details><summary>${esc(f[0])}<span class="faq__pm" aria-hidden="true"></span></summary><p>${esc(f[1])}</p></details>`).join('')}</div></section>`;
 
-  // struk: harga hanya pratinjau; total asli dihitung ulang di server saat pesanan dibuat
-  let cur, pid;
-  const paint = () => {
-    const p = cur.products.find(x => x.id === pid);
-    $('#vt-item', view).textContent = p.name;
-    $('#vt-tot', view).textContent = rp(p.price);
-  };
-  const pick = id => {
-    cur = svc(id);
-    const list = cur.products.slice(0, 6);
-    pid = list[0].id;
-    $('#vt-noms', view).innerHTML = list.map(p => `<label><input type="radio" name="nom" value="${p.id}"${p.id === pid ? ' checked' : ''}><span>${esc(p.name)}</span></label>`).join('');
-    paint();
-  };
-  $('#vt-struk', view).addEventListener('change', e => { if (e.target.name === 'svc') pick(e.target.value); else { pid = e.target.value; paint(); } });
-  $('#vt-struk', view).addEventListener('submit', e => { e.preventDefault(); Router.navigate(Catalog.href(cur).replace(/^#/, '') + '?p=' + encodeURIComponent(pid)); });
-  pick(quick[0].id);
+  const sel = $('#vt-svc', view);
+  sel.addEventListener('change', () => { $('#vt-ico', view).innerHTML = ppobIcon(svc(sel.value).icon, 24); });
+  $('#vt-go', view).addEventListener('submit', e => {
+    e.preventDefault();
+    const s = svc(sel.value), f = s.fields.find(x => x.type !== 'select'), v = $('#vt-num', view).value.trim().replace(/\s+/g, '');
+    Router.navigate(Catalog.href(s).replace(/^#/, '') + (v && f ? '?f_' + f.key + '=' + encodeURIComponent(v) : ''));
+  });
   $('#vt-cek', view).addEventListener('submit', e => {
     e.preventDefault();
     const q = $('#vt-q', view).value.trim().replace(/\s+/g, '').toUpperCase();

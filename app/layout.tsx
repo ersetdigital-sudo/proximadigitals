@@ -28,7 +28,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="id" className={`${epilogue.variable} ${hanken.variable}`}>
       <body>
         {children}
-        <Script src="/vitariadigitaltopup.js?v=1" strategy="afterInteractive" />
+        <Script src="/vitariadigitaltopup.js?v=2" strategy="afterInteractive" />
       </body>
     </html>
   );
